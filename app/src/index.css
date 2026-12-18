@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #E5EFEA;
+    color: #212529;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3 {
+    color: #D269D2;
+    font-weight: 500;
+  }
+
+  h4 {
+    color: #12724C;
+    font-weight: 500;
+  }
+
+  h5 {
+    text-decoration: underline;
+  }
+
+  .intro, #contacto {
+    color: #545352;
+  }
+}
+
+@layer utilities {
+  /* Animación pura CSS para tarjetas con imágenes */
+  .card-interactive {
+    position: relative;
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms ease;
+    will-change: transform;
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: #38AF9B;
+    box-shadow:
+      0 14px 28px rgba(18, 114, 76, 0.22),
+      0 4px 10px rgba(56, 175, 155, 0.18);
+  }
+
+  .card-interactive:active {
+    transform: translateY(-2px) scale(1.005);
+  }
+
+  .card-interactive-img {
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 300ms ease;
+    will-change: transform;
+  }
+
+  .card-interactive:hover .card-interactive-img {
+    transform: scale(1.07);
+    filter: brightness(1.04);
+  }
+
+  /* Efecto hover destacado + destello sutil para tarjetas de Tips */
+  .tip-card-interactive {
+    overflow: hidden;
+  }
+
+  .tip-card-interactive::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .tip-card-interactive:hover {
+    transform: translateY(-7px) scale(1.025);
+    border-color: #D269D2;
+    box-shadow:
+      0 16px 32px rgba(210, 105, 210, 0.22),
+      0 6px 14px rgba(18, 114, 76, 0.18);
+  }
+
+  .tip-card-interactive:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* Animación de cambio de colores para los títulos Tip 1, Tip 2, Tip 3... */
+  .tip-title-animated {
+    display: inline-block;
+    font-weight: 700;
+    background: linear-gradient(
+      90deg,
+      #12724C,
+      #9C27B0,
+      #0B5E52,
+      #C2185B,
+      #12724C
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: tipColorShift 4.5s ease-in-out infinite;
+    transition: transform 250ms ease;
+  }
+
+  .tip-card-interactive:hover .tip-title-animated {
+    animation-duration: 2.2s;
+    transform: scale(1.06);
+  }
+
+  /* Animación de color luminoso para los textos del pie de página sobre #38AF9B */
+  .footer-text-animated {
+    display: inline-block;
+    font-weight: 500;
+    background: linear-gradient(
+      90deg,
+      #FFFFFF,
+      #FEF08A,
+      #FFFFFF,
+      #F5D0FE,
+      #CCFBF1,
+      #FFFFFF
+    );
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: tipColorShift 6s ease-in-out infinite;
+  }
+
+  /* Animaciones del visor modal de recursos (PDF, Audio, Video, PPT) */
+  .modal-backdrop-enter {
+    animation: modalBackdropIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .modal-backdrop-exit {
+    animation: modalBackdropOut 180ms ease-in forwards;
+  }
+
+  .modal-panel-enter {
+    animation: modalPanelIn 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .modal-panel-exit {
+    animation: modalPanelOut 180ms ease-in forwards;
+  }
+
+  .modal-accent-bar {
+    background: linear-gradient(
+      90deg,
+      #12724C,
+      #38AF9B,
+      #D269D2,
+      #38AF9B,
+      #12724C
+    );
+    background-size: 260% 100%;
+    animation: tipColorShift 5s ease-in-out infinite;
+  }
+
+  .modal-pdf-shimmer {
+    background: linear-gradient(
+      110deg,
+      #eef5f2 25%,
+      #ffffff 45%,
+      #f6e9f6 55%,
+      #eef5f2 75%
+    );
+    background-size: 220% 100%;
+    animation: modalShimmer 1.6s linear infinite;
+  }
+
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-shimmer:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalBackdropOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalPanelOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes modalShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes tipColorShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive,
+  .card-interactive-img,
+  .tip-card-interactive::after,
+  .tip-title-animated,
+  .footer-text-animated,
+  .modal-backdrop-enter,
+  .modal-backdrop-exit,
+  .modal-panel-enter,
+  .modal-panel-exit,
+  .modal-accent-bar,
+  .modal-pdf-shimmer,
+  .btn-shimmer::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .card-interactive:hover,
+  .tip-card-interactive:hover,
+  .card-interactive:hover .card-interactive-img,
+  .tip-card-interactive:hover .tip-title-animated {
+    transform: none !important;
+  }
+
+  .tip-title-animated {
+    background: none;
+    color: #12724C;
+  }
+
+  .footer-text-animated {
+    background: none;
+    color: #FFFFFF;
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Sitio Primaria - English Curriculum",
+  "short_name": "Primaria Inglés",
+  "description": "Recursos educativos de Inglés para Primaria del Ministerio de Educación Pública (MEP).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E5EFEA",
+  "theme_color": "#38AF9B",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./img/ico.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "./img/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
