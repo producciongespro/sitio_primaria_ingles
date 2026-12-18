@@ -29,6 +29,7 @@ Este documento es el registro histórico y de contexto continuo para el proyecto
 | 2026-11-19 | Control de Calidad (QA) y Cierre del Proyecto | Auditoría de 284 tarjetas y medios completada con 0 fallos. |
 | 2026-11-19 | Replicación Visual Fidedigna 1:1 (Fase UI Parity) | Reemplazo de paleta genérica por la paleta institucional original: Navbar/Footer `#38AF9B`, Body `#E5EFEA`, Títulos `#D269D2`, Tarjetas `#93BCB5` con títulos `#12724C`. |
 | 2026-11-19 | Refinamiento de Carrusel y Navbar | Eliminado el contenedor negro y el marco exterior duplicado del carrusel; redimensionado el menú de navegación para mantener visibles todas las 13 opciones horizontales en pantallas de escritorio sin requerir el botón hamburguesa; corregida la secuencia de datos de las tarjetas de Tips en portada. |
+| 2026-12-18 | Arquitectura App Shell, Code Splitting y SW Selectivo (Fase 7) | Implementado cascarón instantáneo (`index.html` + `AppShell.jsx` + `PageSkeleton.jsx`), *code splitting* (`React.lazy` + carga dinámica de JSON de grados con caché en memoria), `loading="lazy"`/`decoding="async"` en imágenes y Service Worker selectivo (`dist/sw.js` generado en `vite.config.js` sin dependencias externas) + `manifest.webmanifest`. Precache estrictamente limitado al Shell (~180 KB), excluyendo `/data/*` (~933 MB) y `/audio/*` (~24 MB). Reducción del bundle JS inicial de 219.79 kB a 150.27 kB (-31.6%). |
 
 ---
 
@@ -45,6 +46,13 @@ Este documento es el registro histórico y de contexto continuo para el proyecto
   - Navbar con todas las 13 opciones desplegadas horizontalmente en desktop/laptop (`lg:flex`).
   - Portada con Tips 1 a 5 mapeados fielmente (`img1.jpg`, `img2.jpg`, `tip3.jpg`, `tip4.jpg`, `tip5.jpg`).
   - Compilación de producción validada exitosamente en `app/dist/`.
+- **Fase 7: Arquitectura App Shell, Rendimiento y PWA Selectiva** -> **COMPLETADA** ✅
+  - Cascarón estático instantáneo en `index.html` y componente `AppShell.jsx` con `PageSkeleton.jsx`.
+  - Code splitting por ruta y carga dinámica de datos JSON por grado (`index-*.js` reducido de 219.79 kB a 150.27 kB, 17 chunks diferidos).
+  - Optimización de imágenes (`loading="lazy"`, `decoding="async"`, `fetchPriority="high"` en el primer slide).
+  - Service Worker selectivo (`dist/sw.js`, 3.31 kB) + `manifest.webmanifest` sin dependencias adicionales, excluyendo `/data/*` y `/audio/*` del precache.
+  - Encabezado (`Navbar`) y pie de página (`Footer`) fijos (`fixed top-0` / `fixed bottom-0`) con ajuste de padding inferior en `AppShell`, posición de `CalificameButton` sobre el pie fijo y `Footer` distribuido en 3 columnas institucionales (Izquierda: MEP; Centro: Dirección de Recursos Tecnológicos; Derecha: Departamento de GESPRO).
+  - Animaciones puras en CSS (`index.css`, cero librerías): efecto hover de elevación + zoom de imagen en todas las tarjetas (`ResourceCard`, `DigitalModulesPage`, `GradePage`, `MinibooksPage`), efecto hover con destello para las tarjetas de Tips y animación de cambio de colores (`@keyframes tipColorShift`) en los títulos `Tip 1`–`Tip 5` con soporte a `prefers-reduced-motion`.
 
 ---
 

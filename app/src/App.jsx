@@ -1,36 +1,64 @@
-import React, { useState, useEffect } from 'react';
-import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer';
-import CalificameButton from './components/layout/CalificameButton';
-import MediaModal from './components/media/MediaModal';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import AppShell from './components/layout/AppShell';
+import PageSkeleton from './components/ui/PageSkeleton';
 
-// Pages
-import HomePage from './pages/HomePage';
-import GradePage from './pages/GradePage';
-import WarmupsPage from './pages/WarmupsPage';
-import MinibooksPage from './pages/MinibooksPage';
-import DigitalModulesPage from './pages/DigitalModulesPage';
-import AbcMousePage from './pages/AbcMousePage';
-import OthersPage from './pages/OthersPage';
-import ContactPage from './pages/ContactPage';
-import CreditsPage from './pages/CreditsPage';
+// Lazy-loaded pages (code splitting per route)
+const HomePage = lazy(() => import('./pages/HomePage'));
+const GradePage = lazy(() => import('./pages/GradePage'));
+const WarmupsPage = lazy(() => import('./pages/WarmupsPage'));
+const MinibooksPage = lazy(() => import('./pages/MinibooksPage'));
+const DigitalModulesPage = lazy(() => import('./pages/DigitalModulesPage'));
+const AbcMousePage = lazy(() => import('./pages/AbcMousePage'));
+const OthersPage = lazy(() => import('./pages/OthersPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const CreditsPage = lazy(() => import('./pages/CreditsPage'));
+const MediaModal = lazy(() => import('./components/media/MediaModal'));
 
-// Data
-import primeroData from './data/primero.json';
-import segundoData from './data/segundo.json';
-import terceroData from './data/tercero.json';
-import cuartoData from './data/cuarto.json';
-import quintoData from './data/quinto.json';
-import sextoData from './data/sexto.json';
-
-const GRADE_DATA_MAP = {
-  primero: primeroData,
-  segundo: segundoData,
-  tercero: terceroData,
-  cuarto: cuartoData,
-  quinto: quintoData,
-  sexto: sextoData
+// Dynamic JSON loaders for grades (loaded on demand and cached in memory)
+const GRADE_DATA_LOADERS = {
+  primero: () => import('./data/primero.json'),
+  segundo: () => import('./data/segundo.json'),
+  tercero: () => import('./data/tercero.json'),
+  cuarto: () => import('./data/cuarto.json'),
+  quinto: () => import('./data/quinto.json'),
+  sexto: () => import('./data/sexto.json')
 };
+
+const gradeDataCache = new Map();
+
+function LazyGradeRoute({ gradeKey, onSelectMedia }) {
+  const [gradeData, setGradeData] = useState(() => gradeDataCache.get(gradeKey) || null);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (gradeDataCache.has(gradeKey)) {
+      setGradeData(gradeDataCache.get(gradeKey));
+      return;
+    }
+
+    setGradeData(null);
+    const loader = GRADE_DATA_LOADERS[gradeKey];
+    if (loader) {
+      loader().then((mod) => {
+        const data = mod.default || mod;
+        gradeDataCache.set(gradeKey, data);
+        if (!cancelled) {
+          setGradeData(data);
+        }
+      });
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [gradeKey]);
+
+  if (!gradeData) {
+    return <PageSkeleton />;
+  }
+
+  return <GradePage gradeData={gradeData} onSelectMedia={onSelectMedia} />;
+}
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(() => {
@@ -70,10 +98,10 @@ export default function App() {
     if (currentPage === 'index') {
       return <HomePage onSelectMedia={handleSelectMedia} />;
     }
-    if (GRADE_DATA_MAP[currentPage]) {
+    if (GRADE_DATA_LOADERS[currentPage]) {
       return (
-        <GradePage
-          gradeData={GRADE_DATA_MAP[currentPage]}
+        <LazyGradeRoute
+          gradeKey={currentPage}
           onSelectMedia={handleSelectMedia}
         />
       );
@@ -99,27 +127,24 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#E5EFEA] text-[#212529]">
-      {/* Top Navbar */}
-      <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
-
-      {/* Main Content Area */}
-      <main className="flex-1 max-w-[1140px] w-full mx-auto px-4 pt-20 pb-8">
+    <AppShell
+      currentPage={currentPage}
+      onNavigate={handleNavigate}
+      modal={
+        activeMedia ? (
+          <Suspense fallback={null}>
+            <MediaModal
+              media={activeMedia}
+              onClose={handleCloseModal}
+              modalTitle="Resource"
+            />
+          </Suspense>
+        ) : null
+      }
+    >
+      <Suspense fallback={<PageSkeleton />}>
         {renderContent()}
-      </main>
-
-      {/* Floating Rating Button */}
-      <CalificameButton />
-
-      {/* Media Modal */}
-      <MediaModal
-        media={activeMedia}
-        onClose={handleCloseModal}
-        modalTitle="Recurso"
-      />
-
-      {/* Institutional Footer */}
-      <Footer />
-    </div>
+      </Suspense>
+    </AppShell>
   );
 }

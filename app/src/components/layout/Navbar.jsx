@@ -34,7 +34,7 @@ export default function Navbar({ currentPage, onNavigate }) {
           >
             <img 
               id="logo" 
-              src="/img/logo.png" 
+              src="./img/logo.png" 
               alt="Logo MEP" 
               style={{ width: '70px', height: '55px' }}
               className="object-contain"

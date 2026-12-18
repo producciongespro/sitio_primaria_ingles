@@ -28,7 +28,7 @@ export default function AbcMousePage({ onSelectMedia }) {
       <div className="mb-6">
         <div className="bg-[#93BCB5] rounded border border-[#82aba4] overflow-hidden shadow-sm p-4">
           <a
-            href="/data/ABCmouse/understanding_the_app.docx"
+            href="./data/ABCmouse/understanding_the_app.docx"
             download
             className="block text-center hover:opacity-90 transition-opacity"
           >

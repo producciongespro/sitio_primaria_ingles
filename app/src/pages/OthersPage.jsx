@@ -15,13 +15,13 @@ export default function OthersPage({ onSelectMedia }) {
       {/* TEFL Banner */}
       <div className="my-4">
         <a
-          href="/data/other/pdf/tefl.pdf"
+          href="./data/other/pdf/tefl.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-block"
         >
           <img
-            src="/img/z1.jpg"
+            src="./img/z1.jpg"
             alt="TEFL Document"
             className="max-w-full h-auto rounded"
           />

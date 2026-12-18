@@ -1,5 +1,6 @@
 import React from 'react';
 import minibooksData from '../data/minibooks.json';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export default function MinibooksPage() {
   const sections = minibooksData.sections || [];
@@ -30,12 +31,14 @@ export default function MinibooksPage() {
                 href={section.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block"
+                className="card-interactive inline-block rounded overflow-hidden border border-transparent"
               >
                 <img
-                  src={section.image.startsWith('/') ? section.image : `/${section.image}`}
+                  src={resolveAssetUrl(section.image)}
                   alt={section.alt || 'Minibooks'}
-                  className="max-w-full h-auto rounded"
+                  loading="lazy"
+                  decoding="async"
+                  className="card-interactive-img max-w-full h-auto rounded"
                 />
               </a>
             </div>

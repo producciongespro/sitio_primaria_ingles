@@ -1,5 +1,6 @@
 import React from 'react';
 import ResourceCard from '../components/ui/ResourceCard';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export default function GradePage({ gradeData, onSelectMedia }) {
   const {
@@ -29,11 +30,12 @@ export default function GradePage({ gradeData, onSelectMedia }) {
       {/* Guía Pedagógica Principal si existe */}
       {guideCard && (
         <div className="mb-6">
-          <div className="bg-[#93BCB5] rounded border border-[#82aba4] overflow-hidden shadow-sm cursor-pointer mb-2 max-w-full">
+          <div className="card-interactive tip-card-interactive bg-[#93BCB5] rounded border border-[#82aba4] overflow-hidden shadow-sm cursor-pointer mb-2 max-w-full">
             <img
-              src={guideCard.thumbnail.startsWith('/') ? guideCard.thumbnail : `/${guideCard.thumbnail}`}
+              src={resolveAssetUrl(guideCard.thumbnail)}
               alt={guideCard.title || 'Teacher Guide'}
-              className="w-full h-auto object-cover"
+              decoding="async"
+              className="card-interactive-img w-full h-auto object-cover"
               onClick={() => {
                 onSelectMedia({
                   tipo: guideCard.mediaType || 'pdf',
@@ -49,7 +51,7 @@ export default function GradePage({ gradeData, onSelectMedia }) {
               {downloadGuides.map((guide, idx) => (
                 <h3 key={idx} className="text-[#D269D2] text-xl font-medium">
                   <a
-                    href={guide.href.startsWith('/') ? guide.href : `/${guide.href}`}
+                    href={resolveAssetUrl(guide.href)}
                     download
                     className="text-[#D269D2] hover:underline"
                   >
@@ -69,6 +71,7 @@ export default function GradePage({ gradeData, onSelectMedia }) {
             <ResourceCard
               card={card}
               onSelectMedia={onSelectMedia}
+              featured
             />
           </div>
         ))}

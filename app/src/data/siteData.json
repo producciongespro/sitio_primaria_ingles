@@ -172,7 +172,7 @@
         "description": "",
         "mediaType": "pdf",
         "mediaUrl": "audio/primero/1unit/unidad(1).pdf",
-        "thumbnail": "img\\img_documento.png",
+        "thumbnail": "img/img_documento.png",
         "alt": "",
         "link": null
       },
@@ -260,7 +260,7 @@
         "description": "",
         "mediaType": "pdf",
         "mediaUrl": "audio/primero/2unit/unidad(2).pdf",
-        "thumbnail": "img\\img_documento.png",
+        "thumbnail": "img/img_documento.png",
         "alt": "",
         "link": null
       },
@@ -326,7 +326,7 @@
         "description": "",
         "mediaType": "pdf",
         "mediaUrl": "audio/primero/3unit/unidad(3).pdf",
-        "thumbnail": "img\\img_documento.png",
+        "thumbnail": "img/img_documento.png",
         "alt": "",
         "link": null
       },
@@ -392,7 +392,7 @@
         "description": "",
         "mediaType": "pdf",
         "mediaUrl": "audio/primero/4unit/unidad(4).pdf",
-        "thumbnail": "img\\img_documento.png",
+        "thumbnail": "img/img_documento.png",
         "alt": "",
         "link": null
       },
@@ -458,7 +458,7 @@
         "description": "",
         "mediaType": "pdf",
         "mediaUrl": "audio/primero/5unit/unidad(5).pdf",
-        "thumbnail": "img\\img_documento.png",
+        "thumbnail": "img/img_documento.png",
         "alt": "",
         "link": null
       },
@@ -524,7 +524,7 @@
         "description": "",
         "mediaType": "pdf",
         "mediaUrl": "audio/primero/6unit/unidad(6).pdf",
-        "thumbnail": "img\\img_documento.png",
+        "thumbnail": "img/img_documento.png",
         "alt": "",
         "link": null
       },
@@ -2158,7 +2158,7 @@
         "label": "Click here to download the Power Point"
       },
       {
-        "href": "data/other/ppt\\Unit3Sexto/week 1 Unit 3 Sixth Grade.pptx",
+        "href": "data/other/ppt/Unit3Sexto/week 1 Unit 3 Sixth Grade.pptx",
         "label": "Click here to download the Power Point"
       },
       {
@@ -2344,7 +2344,7 @@
         "thumbnail": "data/other/ppt/Unit3Sexto/unit3_env.png",
         "alt": "",
         "link": {
-          "href": "data/other/ppt\\Unit3Sexto/week 1 Unit 3 Sixth Grade.pptx",
+          "href": "data/other/ppt/Unit3Sexto/week 1 Unit 3 Sixth Grade.pptx",
           "label": "Click here to download the Power Point"
         }
       },

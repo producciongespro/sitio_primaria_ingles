@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { resolveAssetUrl } from '../../utils/assetUrl';
 
 export default function Carousel({ slides = [] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -23,11 +24,11 @@ export default function Carousel({ slides = [] }) {
   };
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto my-2">
+    <div className="relative w-full mx-auto">
       {/* Slides Container */}
-      <div className="relative min-h-[220px] sm:min-h-[300px] md:min-h-[360px] w-full flex items-center justify-center overflow-hidden">
+      <div className="relative w-full flex items-center justify-center overflow-hidden rounded-md">
         {slides.map((slide, idx) => {
-          const src = slide.src.startsWith('/') ? slide.src : `/${slide.src}`;
+          const src = resolveAssetUrl(slide.src);
           return (
             <div
               key={idx}
@@ -38,7 +39,10 @@ export default function Carousel({ slides = [] }) {
               <img
                 src={src}
                 alt={slide.alt || `Slide ${idx + 1}`}
-                className="w-full max-w-[500px] h-auto object-contain mx-auto rounded"
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                fetchPriority={idx === 0 ? 'high' : 'auto'}
+                decoding="async"
+                className="w-full max-h-[70vh] h-auto object-contain mx-auto rounded-md"
               />
             </div>
           );
@@ -50,27 +54,27 @@ export default function Carousel({ slides = [] }) {
         <>
           <button
             onClick={prevSlide}
-            className="absolute left-0 sm:left-4 top-1/2 -translate-y-1/2 z-20 p-2 text-white/50 hover:text-white/90 transition-opacity focus:outline-none"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/25 hover:bg-black/50 text-white transition-colors focus:outline-none"
             aria-label="Previous"
           >
-            <ChevronLeft className="w-10 h-10 drop-shadow" />
+            <ChevronLeft className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow" />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute right-0 sm:right-4 top-1/2 -translate-y-1/2 z-20 p-2 text-white/50 hover:text-white/90 transition-opacity focus:outline-none"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-black/25 hover:bg-black/50 text-white transition-colors focus:outline-none"
             aria-label="Next"
           >
-            <ChevronRight className="w-10 h-10 drop-shadow" />
+            <ChevronRight className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow" />
           </button>
 
           {/* Indicator bars */}
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 flex space-x-1.5">
+          <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex space-x-2">
             {slides.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
-                className={`h-0.5 w-8 transition-all ${
-                  idx === currentIndex ? 'bg-white' : 'bg-white/50 hover:bg-white/80'
+                className={`h-1 w-9 rounded-full transition-all shadow-sm ${
+                  idx === currentIndex ? 'bg-white' : 'bg-white/50 hover:bg-white/85'
                 }`}
                 aria-label={`Slide ${idx + 1}`}
               />

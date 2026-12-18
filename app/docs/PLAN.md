@@ -95,3 +95,13 @@
 - [x] Verificación de responsividad móvil y de escritorio con Tailwind CSS.
 - [x] Generación del reporte formal de calidad en `app/docs/QA_REPORT.md`.
 - [x] Compilación final de producción verificada (`app/dist/` optimizado y listo para servir).
+
+---
+
+### Fase 7: Arquitectura App Shell, Rendimiento y PWA Selectiva (Completada)
+- [x] Shell HTML instantáneo en `app/index.html` (`#E5EFEA`, `theme-color`, `preload` de `/img/logo.png`, skeleton inicial).
+- [x] Componente `AppShell.jsx` y fallback `PageSkeleton.jsx` respetando la paleta institucional 1:1.
+- [x] Code splitting en `App.jsx` con `React.lazy`, `Suspense` y carga dinámica con caché en memoria para los 6 JSON de grados (`primero`–`sexto`) y `MediaModal`.
+- [x] Optimización de imágenes en `ResourceCard.jsx`, `Carousel.jsx` y `GradePage.jsx` (`loading="lazy"`, `decoding="async"`, prioridad en primer slide).
+- [x] Manifiesto PWA (`app/public/manifest.webmanifest`) y Service Worker selectivo (`dist/sw.js`) generado vía plugin nativo en `vite.config.js` (precache solo del App Shell; `/img/*` y `/Tips/*` con tope de 150 entradas; `/data/*` y `/audio/*` excluidos).
+- [x] Registro condicional del Service Worker solo en producción desde `src/main.jsx` y verificación de build (`219.79 kB` → `150.27 kB` en JS inicial).

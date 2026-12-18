@@ -15,7 +15,7 @@ export default function WarmupsPage({ onSelectMedia }) {
       {/* Banner Principal */}
       <div className="text-center my-4">
         <img
-          src="/img/portadas-videos/img3.jpg"
+          src="./img/portadas-videos/img3.jpg"
           alt="Warm up activities"
           className="mx-auto max-w-full h-auto"
         />
